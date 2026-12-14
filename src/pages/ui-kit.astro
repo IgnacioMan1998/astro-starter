@@ -1,0 +1,253 @@
+---
+import Layout from '../layouts/Layout.astro';
+import '../styles/tokens.css';
+import '../styles/motion.css';
+import '../styles/pages/ui-kit.css';
+import { componentCatalog, componentCategories } from '../data/uiRegistry';
+import Accordion from '../components/ui/Accordion.astro';
+import Alert from '../components/ui/Alert.astro';
+import Avatar from '../components/ui/Avatar.astro';
+import Badge from '../components/ui/Badge.astro';
+import Breadcrumbs from '../components/ui/Breadcrumbs.astro';
+import Button from '../components/ui/Button.astro';
+import Card from '../components/ui/Card.astro';
+import Checkbox from '../components/ui/Checkbox.astro';
+import CopyButton from '../components/ui/copy-button/CopyButton.astro';
+import Divider from '../components/ui/Divider.astro';
+import FormField from '../components/ui/FormField.astro';
+import Input from '../components/ui/Input.astro';
+import Modal from '../components/ui/modal/Modal.astro';
+import Pagination from '../components/ui/Pagination.astro';
+import RadioGroup from '../components/ui/RadioGroup.astro';
+import Select from '../components/ui/Select.astro';
+import Skeleton from '../components/ui/Skeleton.astro';
+import Spinner from '../components/ui/Spinner.astro';
+import Switch from '../components/ui/Switch.astro';
+import Tabs from '../components/ui/tabs/Tabs.astro';
+import Textarea from '../components/ui/Textarea.astro';
+import Tooltip from '../components/ui/tooltip/Tooltip.astro';
+---
+
+<Layout
+  title="Starter MIT UI Kit — 25 Essential Astro Components"
+  description="25 MIT-licensed foundational Astro UI components bundled with astro-starter."
+  lang="en"
+>
+  <section class="uikit-wrap">
+    <div class="uikit-banner">
+      <p class="uikit-kicker">
+        MIT EDITION · ASTRO-STARTER · {componentCatalog.length} ESSENTIAL COMPONENTS
+      </p>
+      <h1>Starter Foundational UI Kit.</h1>
+      <p>
+        Every component below is MIT-licensed and bundled directly in{' '}
+        <code>src/components/ui/</code> using this template’s design tokens.
+      </p>
+      <div class="uikit-row">
+        <a class="uikit-link" href="/wiki">
+          Open Developer Docs (8 Guides) →
+        </a>
+        <a class="uikit-link" href="/">
+          Back to Starter Home
+        </a>
+      </div>
+    </div>
+
+    <h2>1. Interactive MIT Components</h2>
+    <div class="uikit-grid">
+      <div class="uikit-card">
+        <h3>Actions, Badges &amp; Avatars</h3>
+        <div class="uikit-row">
+          <Button variant="primary" size="md">
+            Primary Action
+          </Button>
+          <Button variant="secondary" size="md">
+            Secondary
+          </Button>
+          <Button variant="ghost" size="sm">
+            Ghost
+          </Button>
+          <CopyButton text="pnpm dev" label="Copy pnpm dev" />
+        </div>
+        <div class="uikit-row">
+          <Badge variant="accent">Astro 7.5</Badge>
+          <Badge>MIT License</Badge>
+          <Avatar name="Clara Mendez" size="sm" />
+        </div>
+      </div>
+
+      <div class="uikit-card">
+        <h3>Overlays (Native &lt;dialog&gt; Modal &amp; Tooltip)</h3>
+        <div class="uikit-row">
+          <button type="button" class="uikit-trigger" data-open-modal="kit-modal">
+            Open Modal
+          </button>
+          <Tooltip id="kit-tooltip" text="Accessible hover and focus tooltip">
+            Hover tooltip
+          </Tooltip>
+        </div>
+        <Modal id="kit-modal" title="Starter Accessible Modal">
+          <p>
+            Press <strong>Escape</strong> or click the backdrop to close. Focus restores cleanly to
+            the trigger button.
+          </p>
+        </Modal>
+      </div>
+
+      <div class="uikit-card">
+        <h3>Navigation (Tabs, Breadcrumbs &amp; Pagination)</h3>
+        <Breadcrumbs items={[{ label: 'Starter', href: '/' }, { label: 'UI Kit' }]} />
+        <Divider />
+        <Tabs
+          id="kit-tabs"
+          tabs={[
+            {
+              id: 'tokens',
+              label: 'Tokens',
+              content:
+                'Customize --color-brand, --color-accent, and spacing tokens in src/styles/tokens.css.',
+            },
+            {
+              id: 'mit',
+              label: 'MIT Scope',
+              content: '25 foundational components licensed under the standard MIT License.',
+            },
+            {
+              id: 'docs',
+              label: 'Docs',
+              content: 'Read the 8 foundational developer guides locally at /wiki.',
+            },
+          ]}
+        />
+        <Pagination currentPage={1} totalPages={3} baseUrl="/ui-kit?page=" />
+      </div>
+
+      <div class="uikit-card">
+        <h3>Feedback &amp; Loading States</h3>
+        <Alert kind="success" title="MIT Standalone: ">
+          Zero monorepo dependencies required.
+        </Alert>
+        <Alert kind="info" title="Demo mode: ">
+          Forms validate locally when PUBLIC_FORM_ENDPOINT is unset.
+        </Alert>
+        <div class="uikit-row">
+          <Spinner label="Loading preview" />
+        </div>
+        <Skeleton height="0.9rem" width="65%" />
+      </div>
+
+      <div class="uikit-card">
+        <h3>Cards &amp; Accordion</h3>
+        <Card title="Composable Card">
+          <p>Clean card container with optional header, semantic surface token, and slot body.</p>
+        </Card>
+        <Accordion title="What is included in Starter MIT?" open>
+          <p>
+            25 foundational UI components, responsive layouts, EN/ES i18n, SEO, and 8 core developer
+            guides.
+          </p>
+        </Accordion>
+        <Accordion title="Can I use Starter in commercial projects?">
+          <p>Yes. Starter is released under the standard MIT License.</p>
+        </Accordion>
+      </div>
+
+      <div class="uikit-card">
+        <h3>Forms &amp; Accessible Controls</h3>
+        <form id="uikit-validation-form" novalidate class="uikit-form">
+          <FormField id="kit-name" label="Full name" required>
+            <Input id="kit-name" name="name" placeholder="Jordan Taylor" required />
+          </FormField>
+          <FormField id="kit-email" label="Work email" required>
+            <Input
+              id="kit-email"
+              name="email"
+              type="email"
+              placeholder="jordan@example.com"
+              required
+            />
+          </FormField>
+          <FormField id="kit-topic" label="Topic">
+            <Select
+              id="kit-topic"
+              name="topic"
+              options={[
+                { value: 'general', label: 'General inquiry' },
+                { value: 'custom', label: 'Customization' },
+              ]}
+            />
+          </FormField>
+          <RadioGroup
+            name="kit-plan"
+            legend="Example option"
+            options={[
+              { value: 'personal', label: 'Personal' },
+              { value: 'client', label: 'Client' },
+            ]}
+          />
+          <Checkbox id="kit-terms" name="terms" label="Local validation demo acknowledgment" />
+          <Switch id="kit-updates" name="updates" label="Demo toggle preference" checked />
+          <FormField id="kit-msg" label="Notes">
+            <Textarea id="kit-msg" name="notes" rows={2} placeholder="Type a note..." />
+          </FormField>
+          <div class="uikit-row">
+            <button type="submit" class="uikit-trigger" id="uikit-validate-submit">
+              Test Form Validation
+            </button>
+          </div>
+          <p id="uikit-validation-msg" role="status" aria-live="polite" class="uikit-val-msg"></p>
+        </form>
+      </div>
+    </div>
+
+    <h2>2. Complete MIT Component Reference ({componentCatalog.length})</h2>
+    <form id="uikit-search-form" class="uikit-search-bar">
+      <input
+        name="q"
+        type="search"
+        placeholder="Search all 25 MIT components..."
+        aria-label="Search components"
+      />
+      <select name="cat" aria-label="Filter by category">
+        <option value="">All categories ({componentCatalog.length})</option>
+        {componentCategories
+          .filter((cat) => componentCatalog.some((c) => c.category === cat))
+          .map((cat) => (
+            <option value={cat}>{cat}</option>
+          ))}
+      </select>
+      <p id="uikit-count" role="status" aria-live="polite">
+        {componentCatalog.length} components available
+      </p>
+    </form>
+
+    <div class="uikit-ref-grid" id="uikit-ref-grid">
+      {componentCatalog.map((c) => (
+        <article
+          class="uikit-ref-card uikit-item"
+          data-cat={c.category}
+          data-search={`${c.name} ${c.category} ${c.description}`.toLowerCase()}
+        >
+          <div class="uikit-ref-top">
+            <strong>{c.name}</strong>
+            <span class="uikit-ref-cat">{c.category}</span>
+          </div>
+          <p>{c.description}</p>
+          <p class="uikit-ref-props">
+            <strong>Props:</strong> <code>{c.props}</code>
+          </p>
+          <p class="uikit-ref-a11y">
+            <strong>A11y:</strong> {c.a11yNote}
+          </p>
+          <pre class="uikit-code"><code>{c.exampleCode}</code></pre>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <script>
+    import { initUiKitCatalog, initUiKitDemos } from '../scripts/ui-kit';
+    initUiKitDemos();
+    initUiKitCatalog();
+  </script>
+</Layout>

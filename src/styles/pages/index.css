@@ -1,0 +1,68 @@
+/* Styles for src/pages/index.astro. */
+.starter-band {
+  margin-block: 4rem;
+  display: grid;
+  gap: 1.5rem;
+}
+.starter-band-head {
+  display: grid;
+  gap: 0.45rem;
+}
+.starter-band-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.starter-projects {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+.starter-project-card {
+  border: 1px solid var(--border, #d8dcd4);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--surface, #fff);
+}
+.starter-project-card img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  display: block;
+}
+.starter-project-body {
+  padding: 1.35rem;
+  display: grid;
+  gap: 0.45rem;
+}
+.starter-project-body h3,
+.starter-project-body p {
+  margin: 0;
+}
+.starter-blog-grid,
+.starter-res-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+.starter-res-card {
+  border: 1px solid var(--border, #d8dcd4);
+  border-radius: 12px;
+  padding: 1.35rem;
+  background: var(--surface, #fff);
+  display: grid;
+  gap: 0.55rem;
+}
+.starter-res-card h3,
+.starter-res-card p {
+  margin: 0;
+}
+@media (max-width: 860px) {
+  .starter-projects,
+  .starter-blog-grid,
+  .starter-res-grid {
+    grid-template-columns: 1fr;
+  }
+}

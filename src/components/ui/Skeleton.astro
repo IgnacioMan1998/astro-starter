@@ -1,0 +1,48 @@
+---
+interface Props {
+  variant?: 'text' | 'rect' | 'circle';
+  width?: string;
+  height?: string;
+  class?: string;
+}
+
+const { variant = 'text', width = '100%', height, class: className } = Astro.props;
+const resolvedHeight =
+  height ?? (variant === 'text' ? '1rem' : variant === 'circle' ? width : '6rem');
+---
+
+<span
+  class:list={['ui-skeleton', `var-${variant}`, className]}
+  style={`width:${width};height:${resolvedHeight};`}
+  aria-hidden="true"
+></span>
+<style>
+  .ui-skeleton {
+    display: inline-block;
+    background: linear-gradient(
+      90deg,
+      var(--color-surface-alt, #f4f7f5) 25%,
+      var(--color-border, #d2dcd5) 50%,
+      var(--color-surface-alt, #f4f7f5) 75%
+    );
+    background-size: 200% 100%;
+    animation: ui-shimmer 1.4s ease-in-out infinite;
+  }
+  .var-text {
+    border-radius: var(--radius-sm, 0.25rem);
+  }
+  .var-rect {
+    border-radius: var(--radius-md, 0.5rem);
+  }
+  .var-circle {
+    border-radius: 50%;
+  }
+  @keyframes ui-shimmer {
+    0% {
+      background-position: 200% 0;
+    }
+    100% {
+      background-position: -200% 0;
+    }
+  }
+</style>

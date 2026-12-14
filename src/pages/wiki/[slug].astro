@@ -1,0 +1,148 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import '../../styles/pages/wiki.css';
+import CopyButton from '../../components/ui/copy-button/CopyButton.astro';
+import { wikiPages, type WikiPage } from '../../data/wiki';
+
+export function getStaticPaths() {
+  return wikiPages.map((page, index) => ({
+    params: { slug: page.slug },
+    props: {
+      page,
+      prev: index > 0 ? wikiPages[index - 1] : null,
+      next: index < wikiPages.length - 1 ? wikiPages[index + 1] : null,
+    },
+  }));
+}
+
+interface Props {
+  page: WikiPage;
+  prev: WikiPage | null;
+  next: WikiPage | null;
+}
+
+const { page, prev, next } = Astro.props;
+const categories = [...new Set(wikiPages.map((item) => item.category))];
+const toc = page.sections.map((section, idx) => ({
+  id: `section-${idx + 1}`,
+  heading: section.heading,
+}));
+---
+
+<Layout title={`${page.title} — Starter Developer Wiki`} description={page.summary} lang="en">
+  <div class="wiki-layout">
+    <details class="wiki-mobile-nav">
+      <summary>Browse all {wikiPages.length} Wiki guides</summary>
+      <ul>
+        {wikiPages.map((item) => (
+          <li>
+            <a
+              href={`/wiki/${item.slug}`}
+              aria-current={item.slug === page.slug ? 'page' : undefined}
+            >
+              {item.title}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </details>
+
+    <aside class="wiki-nav" aria-label="Wiki chapters">
+      <a class="wiki-home" href="/wiki">
+        ← All {wikiPages.length} Wiki Guides
+      </a>
+      <label for="wiki-side-search" style="position:absolute;left:-9999px">
+        Filter sidebar guides
+      </label>
+      <input
+        id="wiki-side-search"
+        type="search"
+        placeholder="Filter guides..."
+        class="wiki-side-input"
+      />
+      <div id="wiki-side-groups" class="wiki-side-groups">
+        {categories.map((cat) => (
+          <div class="wiki-group">
+            <span class="wiki-group-title">{cat}</span>
+            <ul>
+              {wikiPages
+                .filter((item) => item.category === cat)
+                .map((item) => (
+                  <li data-side-item={item.title.toLowerCase()}>
+                    <a
+                      href={`/wiki/${item.slug}`}
+                      aria-current={item.slug === page.slug ? 'page' : undefined}
+                    >
+                      {item.title}
+                    </a>
+                  </li>
+                ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <div class="wiki-side-links">
+        <a class="wiki-home" href="/ui-kit">
+          Live UI Kit (89) →
+        </a>
+        <a class="wiki-home" href="/sections">
+          Reusable Sections →
+        </a>
+      </div>
+    </aside>
+
+    <article class="wiki-article">
+      <p class="wiki-kicker">ASTRO-STARTER / {page.category.toUpperCase()}</p>
+      <h1>{page.title}</h1>
+      <p class="wiki-summary">{page.summary}</p>
+
+      <nav class="wiki-toc" aria-label="On this page">
+        <strong>On this page</strong>
+        <ul>
+          {toc.map((item) => (
+            <li>
+              <a href={`#${item.id}`}>{item.heading}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      {page.sections.map((section, idx) => (
+        <section class="wiki-sec" id={`section-${idx + 1}`}>
+          <h2>{section.heading}</h2>
+          <p>{section.body}</p>
+          {section.code && (
+            <div class="wiki-code-wrap">
+              <div class="wiki-code-bar">
+                <span>Example Code</span>
+                <CopyButton text={section.code} label="Copy code" />
+              </div>
+              <pre class="wiki-code"><code>{section.code}</code></pre>
+            </div>
+          )}
+        </section>
+      ))}
+
+      <div class="wiki-related-box">
+        <strong>Try it live:</strong> Inspect interactive components in the{' '}
+        <a href="/ui-kit">UI Kit</a> or browse composable layouts in{' '}
+        <a href="/sections">Reusable Sections</a>.
+      </div>
+
+      <nav class="wiki-pager" aria-label="Guide pagination">
+        {prev ? <a href={`/wiki/${prev.slug}`}>← {prev.title}</a> : <span />}
+        {next ? (
+          <a href={`/wiki/${next.slug}`}>{next.title} →</a>
+        ) : (
+          <a href="/ui-kit">Explore UI Kit →</a>
+        )}
+      </nav>
+    </article>
+  </div>
+</Layout>
+
+<script>
+  import { initWikiSidebarSearch } from '../../scripts/wiki';
+
+  initWikiSidebarSearch();
+</script>

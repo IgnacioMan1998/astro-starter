@@ -1,0 +1,50 @@
+/* Tooltip */
+.ui-tooltip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+.ui-tooltip-target {
+  display: inline-flex;
+  align-items: center;
+  cursor: help;
+  text-decoration: underline dotted;
+  text-decoration-color: var(--color-border-strong, #9eb0a4);
+  text-underline-offset: 0.25em;
+}
+.ui-tooltip-target:focus-visible {
+  outline: 2px solid var(--color-accent, #285e48);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm, 0.25rem);
+}
+.ui-tooltip-bubble {
+  position: absolute;
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+  padding: 0.4rem 0.65rem;
+  border-radius: var(--radius-sm, 0.25rem);
+  background: var(--color-text, #1c2420);
+  color: var(--color-surface, #ffffff);
+  font-size: var(--text-xs, 0.75rem);
+  line-height: 1.4;
+  width: max-content;
+  max-width: min(16rem, calc(100vw - 2rem));
+  white-space: normal;
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  z-index: var(--z-popover, 60);
+  transition: opacity var(--duration-fast, 150ms) var(--ease-out, ease-out);
+}
+.ui-tooltip.pos-top .ui-tooltip-bubble {
+  bottom: calc(100% + 0.45rem);
+}
+.ui-tooltip.pos-bottom .ui-tooltip-bubble {
+  top: calc(100% + 0.45rem);
+}
+.ui-tooltip:hover .ui-tooltip-bubble,
+.ui-tooltip:focus-within .ui-tooltip-bubble {
+  opacity: 1;
+  visibility: visible;
+}

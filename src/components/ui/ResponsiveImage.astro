@@ -1,0 +1,54 @@
+---
+interface Props {
+  src: string;
+  alt: string;
+  width?: number;
+  height?: number;
+  aspectRatio?: string;
+  caption?: string;
+  loading?: 'lazy' | 'eager';
+  class?: string;
+}
+
+const {
+  src,
+  alt,
+  width,
+  height,
+  aspectRatio,
+  caption,
+  loading = 'lazy',
+  class: className,
+} = Astro.props;
+---
+
+<figure class:list={['ui-responsive-img', className]}>
+  <img
+    src={src}
+    alt={alt}
+    width={width}
+    height={height}
+    loading={loading}
+    decoding="async"
+    style={aspectRatio ? `aspect-ratio:${aspectRatio};` : undefined}
+  />
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+<style>
+  .ui-responsive-img {
+    margin: 0;
+    display: grid;
+    gap: var(--space-2, 0.5rem);
+  }
+  .ui-responsive-img img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-radius: var(--radius-md, 0.5rem);
+    display: block;
+  }
+  .ui-responsive-img figcaption {
+    font-size: var(--text-xs, 0.75rem);
+    color: var(--color-text-muted, #536058);
+  }
+</style>

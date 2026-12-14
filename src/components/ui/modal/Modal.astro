@@ -1,0 +1,59 @@
+---
+import './modal.css';
+import type { ModalProps } from './modal.types';
+import Icon from '../Icon.astro';
+
+type Props = ModalProps;
+
+const {
+  id,
+  title,
+  description,
+  triggerSelector,
+  closeLabel = 'Close dialog',
+  size = 'md',
+  class: className,
+} = Astro.props;
+const titleId = `${id}-title`;
+const descId = description ? `${id}-desc` : undefined;
+---
+
+<dialog
+  id={id}
+  class:list={['ui-modal-dialog', `size-${size}`, className]}
+  aria-labelledby={titleId}
+  aria-describedby={descId}
+  data-ui-modal
+  data-trigger-selector={triggerSelector}
+>
+  <div class="ui-modal-surface">
+    <header class="ui-modal-header">
+      <div class="ui-modal-heading-group">
+        <h2 id={titleId} class="ui-modal-title">
+          {title}
+        </h2>
+        {description && (
+          <p id={descId} class="ui-modal-description">
+            {description}
+          </p>
+        )}
+      </div>
+      <button type="button" class="ui-modal-close" aria-label={closeLabel} data-ui-modal-close>
+        <Icon name="x" size={18} />
+      </button>
+    </header>
+    <div class="ui-modal-body" tabindex="0">
+      <slot />
+    </div>
+    {Astro.slots.has('footer') && (
+      <footer class="ui-modal-footer">
+        <slot name="footer" />
+      </footer>
+    )}
+  </div>
+</dialog>
+<script>
+  import { initModal } from './modal';
+
+  initModal();
+</script>

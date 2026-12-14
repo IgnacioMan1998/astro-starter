@@ -1,0 +1,277 @@
+/* Styles for src/pages/ui-kit.astro. Generated pages import this file; edit it in packages/ui/src/styles/pages/. */
+.uikit-wrap {
+  width: min(100% - 2rem, 1240px);
+  margin: 2.5rem auto 5rem;
+  display: grid;
+  gap: 2.5rem;
+  color: var(--color-text, #1c2420);
+}
+.uikit-banner h1,
+.uikit-section-head h2,
+.uikit-subpanel > h3,
+.uikit-card > h3,
+.uikit-item-head h3 {
+  font-family: var(--font-display, inherit);
+  color: var(--color-text, #1c2420);
+  letter-spacing: -0.01em;
+}
+.uikit-banner {
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  border: 1px solid var(--color-border, #d6dbd3);
+  border-radius: var(--radius-xl, 16px);
+  background: var(--color-surface, #fff);
+  display: grid;
+  gap: 0.85rem;
+}
+.uikit-kicker {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-accent, #245c46);
+  margin: 0;
+}
+.uikit-banner h1 {
+  font-size: clamp(1.9rem, 4vw, 3rem);
+  font-weight: 500;
+  margin: 0;
+  line-height: 1.08;
+}
+.uikit-lead {
+  max-width: 52rem;
+  margin: 0;
+  color: var(--color-text-muted, #5a615c);
+  line-height: 1.6;
+}
+.uikit-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-top: 1rem;
+  margin-top: 0.25rem;
+  border-top: 1px solid var(--color-border, #d6dbd3);
+}
+.uikit-jump a {
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.4rem 0.8rem;
+  border-radius: var(--radius-xl, 999px);
+  border: 1px solid var(--color-border, #c8cec4);
+  text-decoration: none;
+  color: inherit;
+  background: var(--color-surface-alt, #f4f7f5);
+}
+.uikit-jump a:hover,
+.uikit-jump a:focus-visible {
+  border-color: var(--color-accent, #245c46);
+  color: var(--color-accent, #245c46);
+}
+#uikit-notice.ui-banner {
+  background: var(--color-accent-soft, #e9f2ed);
+  border-color: var(--color-border-strong, #9eb0a4);
+  color: var(--color-text, #1c2420);
+  border-radius: var(--radius-lg, 12px);
+}
+.uikit-section-block {
+  display: grid;
+  gap: 1rem;
+}
+.uikit-section-head {
+  display: grid;
+  gap: 0.4rem;
+  padding-top: 0.5rem;
+}
+.uikit-section-head h2 {
+  margin: 0;
+  font-size: clamp(1.45rem, 2.2vw, 1.9rem);
+  font-weight: 500;
+  line-height: 1.2;
+}
+.uikit-section-head p {
+  margin: 0;
+  color: var(--color-text-muted, #5a615c);
+  max-width: 56rem;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+.uikit-section-head a {
+  color: var(--color-accent, #245c46);
+}
+.uikit-subgrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem;
+}
+.uikit-subpanel {
+  display: grid;
+  gap: 0.65rem;
+  align-content: start;
+  min-width: 0;
+}
+.uikit-card-overlays {
+  overflow: visible;
+  padding: 1.75rem;
+}
+.uikit-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+  margin-top: 0.5rem;
+}
+.uikit-row-float {
+  padding-bottom: 0.5rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+.uikit-link,
+.uikit-trigger {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: 0.55rem 1rem;
+  border-radius: var(--radius-md, 8px);
+  border: 1px solid var(--color-border-strong, #c8cec4);
+  background: var(--color-surface, #fff);
+  color: var(--color-text, inherit);
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.88rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease,
+    color 150ms ease;
+}
+.uikit-link:hover,
+.uikit-trigger:hover {
+  border-color: var(--color-accent, #245c46);
+  color: var(--color-accent, #245c46);
+}
+.uikit-link-primary,
+.uikit-trigger-primary,
+.uikit-link-primary:hover,
+.uikit-trigger-primary:hover {
+  background: var(--color-accent, #245c46);
+  border-color: var(--color-accent, #245c46);
+  color: var(--color-brand-contrast, #fff);
+}
+.uikit-link-primary:hover,
+.uikit-trigger-primary:hover {
+  background: var(--color-accent-hover, #1e4937);
+}
+.uikit-link:focus-visible,
+.uikit-trigger:focus-visible,
+.uikit-jump a:focus-visible {
+  outline: 2px solid var(--color-accent, #245c46);
+  outline-offset: 2px;
+}
+.uikit-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+.uikit-card {
+  border: 1px solid var(--color-border, #d6dbd3);
+  border-radius: var(--radius-lg, 14px);
+  padding: 1.5rem;
+  background: var(--color-surface, #fff);
+  display: grid;
+  gap: 0.85rem;
+  align-content: start;
+  min-width: 0;
+}
+.uikit-card h3 {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 600;
+}
+.uikit-sections {
+  display: grid;
+  gap: 1.5rem;
+}
+.uikit-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.uikit-filters input,
+.uikit-filters select,
+.uikit-filters button {
+  min-height: 2.75rem;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid var(--color-border-strong, #c8cec4);
+  border-radius: var(--radius-md, 8px);
+  font: inherit;
+  background: var(--color-surface, #fff);
+  color: inherit;
+}
+.uikit-filters input {
+  flex: 1 1 240px;
+}
+.uikit-item[hidden] {
+  display: none;
+}
+.uikit-item-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.uikit-item-head h3 {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.98rem;
+}
+.uikit-item-head span {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted, #5a615c);
+}
+.uikit-meta {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--color-text-muted, #5a615c);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.uikit-code {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-md, 8px);
+  background: var(--color-text, #141816);
+  color: var(--color-surface, #f0f4f1);
+  overflow-x: auto;
+  font-size: 0.78rem;
+  line-height: 1.55;
+  max-width: 100%;
+}
+.uikit-status {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--color-text-muted, #5a615c);
+}
+@media (max-width: 860px) {
+  .uikit-grid,
+  .uikit-subgrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Demo states driven by scripts/ui-kit.ts */
+.uikit-toast-pop {
+  padding: 0.65rem 0.9rem;
+  border-radius: var(--radius-md, 8px);
+  background: var(--color-text, #141816);
+  color: var(--color-surface, #fff);
+  font-size: 0.85rem;
+  margin-top: 0.35rem;
+}
+#uikit-validation-msg[data-state='error'] {
+  color: #b42318;
+}
+#uikit-validation-msg[data-state='success'] {
+  color: #146c43;
+}

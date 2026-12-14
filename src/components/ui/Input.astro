@@ -1,0 +1,50 @@
+---
+interface Props {
+  id: string;
+  name: string;
+  type?: 'text' | 'email' | 'tel' | 'url' | 'number' | 'date' | 'search';
+  value?: string;
+  placeholder?: string;
+  required?: boolean;
+  describedBy?: string;
+  invalid?: boolean;
+  autocomplete?: string;
+}
+const {
+  id,
+  name,
+  type = 'text',
+  value,
+  placeholder,
+  required = false,
+  describedBy,
+  invalid,
+  autocomplete,
+} = Astro.props;
+---
+
+<input
+  id={id}
+  name={name}
+  type={type}
+  value={value}
+  placeholder={placeholder}
+  required={required}
+  aria-describedby={describedBy}
+  aria-invalid={invalid ? 'true' : undefined}
+  autocomplete={autocomplete}
+/>
+<style>
+  input {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.65rem;
+    border: 1px solid var(--color-border, #adb9b0);
+    background: var(--color-surface, #fff);
+    color: var(--color-text, #202722);
+    font: inherit;
+  }
+  input[aria-invalid='true'] {
+    border-color: #a32c26;
+  }
+</style>

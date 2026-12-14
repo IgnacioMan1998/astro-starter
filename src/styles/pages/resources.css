@@ -1,0 +1,102 @@
+/* Styles for src/pages/resources.astro. Generated pages import this file; edit it in packages/ui/src/styles/pages/. */
+.res-wrap {
+  width: min(100% - 2.5rem, 1180px);
+  margin: 3.5rem auto 5rem;
+  display: grid;
+  gap: 2.25rem;
+}
+.res-head {
+  display: grid;
+  gap: 0.9rem;
+}
+.res-kicker {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--color-accent, #245c46);
+  margin: 0;
+}
+.res-head h1 {
+  font-size: clamp(2.1rem, 4.5vw, 3.2rem);
+  margin: 0;
+  line-height: 1.08;
+}
+.res-lead {
+  max-width: 48rem;
+  color: var(--color-text-muted, #5a615c);
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+.res-notice {
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-md, 10px);
+  border: 1px solid var(--color-border, #d6dbd3);
+  background: var(--color-surface, #fff);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+.res-notice code {
+  background: var(--color-surface-alt, #f1f4f0);
+  padding: 0.12rem 0.35rem;
+  border-radius: var(--radius-sm, 4px);
+  font-size: 0.84rem;
+}
+.res-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.35rem;
+}
+.res-card {
+  border: 1px solid var(--color-border, #d6dbd3);
+  border-radius: var(--radius-lg, 14px);
+  padding: 1.5rem;
+  background: var(--color-surface, #fff);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease;
+}
+.res-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-accent, #245c46);
+}
+.res-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--color-accent, #245c46);
+}
+.res-card h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+.res-card h2 a {
+  text-decoration: none;
+  color: inherit;
+}
+.res-card p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--color-text-muted, #5a615c);
+  line-height: 1.55;
+  flex: 1;
+}
+.res-cta {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--color-accent, #245c46);
+  text-decoration: none;
+}
+@media (max-width: 920px) {
+  .res-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 620px) {
+  .res-grid {
+    grid-template-columns: 1fr;
+  }
+}

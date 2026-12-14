@@ -1,0 +1,70 @@
+---
+interface Props {
+  id: string;
+  name: string;
+  label: string;
+  value?: string;
+  checked?: boolean;
+  required?: boolean;
+  disabled?: boolean;
+  description?: string;
+  class?: string;
+}
+
+const {
+  id,
+  name,
+  label,
+  value = 'on',
+  checked = false,
+  required = false,
+  disabled = false,
+  description,
+  class: className,
+} = Astro.props;
+const descId = description ? `${id}-desc` : undefined;
+---
+
+<div class:list={['ui-checkbox', className]}>
+  <input
+    id={id}
+    name={name}
+    type="checkbox"
+    value={value}
+    checked={checked}
+    required={required}
+    disabled={disabled}
+    aria-describedby={descId}
+  />
+  <div class="ui-checkbox-text">
+    <label for={id}>{label}</label>
+    {description && <small id={descId}>{description}</small>}
+  </div>
+</div>
+<style>
+  .ui-checkbox {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3, 0.75rem);
+  }
+  .ui-checkbox input {
+    width: 1.15rem;
+    height: 1.15rem;
+    margin-top: 0.15rem;
+    accent-color: var(--color-accent, #285e48);
+    cursor: pointer;
+  }
+  .ui-checkbox-text {
+    display: grid;
+    gap: 0.15rem;
+  }
+  .ui-checkbox label {
+    font-size: var(--text-sm, 0.875rem);
+    font-weight: var(--font-medium, 500);
+    cursor: pointer;
+  }
+  .ui-checkbox small {
+    font-size: var(--text-xs, 0.75rem);
+    color: var(--color-text-muted, #536058);
+  }
+</style>

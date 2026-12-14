@@ -1,0 +1,27 @@
+---
+interface Props {
+  title: string;
+  open?: boolean;
+}
+const { title, open = false } = Astro.props;
+---
+
+<details open={open}>
+  <summary>{title}</summary>
+  <div>
+    <slot />
+  </div>
+</details>
+<style>
+  details {
+    border-bottom: 1px solid var(--color-border);
+    padding: 1rem 0;
+  }
+  summary {
+    cursor: pointer;
+    font-weight: 700;
+  }
+  details div {
+    padding-top: 1rem;
+  }
+</style>

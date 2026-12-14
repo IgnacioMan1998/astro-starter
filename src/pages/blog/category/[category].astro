@@ -1,0 +1,46 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import '../../../styles/pages/blog-category.css';
+import { blogBrand, blogPosts, getCategories, type BlogPost } from '../../../data/blog';
+
+export function getStaticPaths() {
+  return getCategories().map((cat) => ({
+    params: { category: cat.slug },
+    props: { categoryName: cat.name, posts: blogPosts.filter((p) => p.categorySlug === cat.slug) },
+  }));
+}
+
+interface Props {
+  categoryName: string;
+  posts: BlogPost[];
+}
+
+const { categoryName, posts } = Astro.props;
+---
+
+<Layout
+  title={`${categoryName} — ${blogBrand} Journal`}
+  description={`Articles in ${categoryName} from ${blogBrand}.`}
+  lang="en"
+>
+  <section class="cat-wrap">
+    <p>
+      <a href="/blog">← Back to Journal</a>
+    </p>
+    <h1>{categoryName}</h1>
+    <p>{posts.length} demonstration articles in this category.</p>
+    <div class="cat-grid">
+      {posts.map((post) => (
+        <article class="cat-card">
+          <time datetime={post.date}>
+            {post.date} · {post.mins} min read
+          </time>
+          <h2>
+            <a href={`/blog/${post.slug}`}>{post.title}</a>
+          </h2>
+          <p>{post.excerpt}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+</Layout>

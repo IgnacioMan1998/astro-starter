@@ -1,0 +1,19 @@
+---
+interface Props {
+  narrow?: boolean;
+}
+const { narrow = false } = Astro.props;
+---
+
+<div class:list={['container', { narrow }]}>
+  <slot />
+</div>
+<style>
+  .container {
+    width: min(100% - 2rem, var(--container, 80rem));
+    margin-inline: auto;
+  }
+  .narrow {
+    max-width: 48rem;
+  }
+</style>

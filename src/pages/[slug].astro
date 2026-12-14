@@ -1,0 +1,31 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { site } from '../config/site';
+export function getStaticPaths() {
+  return site.pages.map((page) => ({ params: { slug: page.slug }, props: { page } }));
+}
+const { page } = Astro.props;
+---
+
+<Layout title={`${page.label} — ${site.name}`}>
+  <section class="inner wrap">
+    <p class="eyebrow">
+      <a href="/">Inicio</a> / {page.label}
+    </p>
+    <h1>{page.label}</h1>
+    <p class="intro">{site.description}</p>
+    <div class="inner-grid">
+      <div>
+        <h2>Una experiencia pensada para ti.</h2>
+        <p>
+          Conoce nuestra propuesta y descubre cómo podemos acompañarte. Este contenido es una
+          demostración que puedes adaptar a tu proyecto.
+        </p>
+        <a class="button" href="/">
+          Volver al inicio ↗
+        </a>
+      </div>
+      <div class="inner-art" aria-hidden="true"></div>
+    </div>
+  </section>
+</Layout>

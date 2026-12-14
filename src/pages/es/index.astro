@@ -1,0 +1,81 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { site } from '../../config/site';
+import { t } from '../../i18n/translations';
+import { getItems } from '../../services/items';
+import type { Item } from '../../schemas/item';
+
+const copy = t('es');
+let items: Item[] = [];
+let loadError = '';
+try {
+  items = await getItems();
+} catch (error) {
+  loadError = error instanceof Error ? error.message : 'No fue posible cargar los elementos.';
+}
+---
+
+<Layout title={`${site.name} — Plantilla Base Astro`} description={copy.home.description} lang="es">
+  <section class="hero wrap">
+    <div class="hero-copy">
+      <p class="eyebrow">
+        <span></span> {copy.home.eyebrow}
+      </p>
+      <h1>{copy.home.title}</h1>
+      <p class="intro">{copy.home.description}</p>
+      <div class="actions">
+        <a class="button" href={'/' + site.ctaLink}>
+          {copy.home.primaryCta} <span aria-hidden="true">↗</span>
+        </a>
+        <a class="text-link" href={'/' + site.pages[site.pages.length - 2].slug}>
+          {copy.home.secondaryCta} <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="art-label">
+        Astro 7<br />
+        <span>01 / 06</span>
+      </div>
+      <div class="art-shape"></div>
+      <div class="art-note">
+        Arquitectura limpia
+        <br />y exportable <span>↗</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="intro-section wrap">
+    <p class="eyebrow">{copy.home.itemsKicker}</p>
+    <div>
+      <h2>{copy.home.itemsHeading}</h2>
+      <p>{copy.home.itemsIntro}</p>
+    </div>
+  </section>
+
+  <section class="explore wrap">
+    {loadError ? (
+      <p role="alert">{loadError}</p>
+    ) : (
+      <div class="tiles">
+        {items.map((item, index) => (
+          <article class="tile">
+            <span>0{index + 1} / ZOD</span>
+            <div>
+              <h3>{item.title}</h3>
+              <p>{item.description}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    )}
+  </section>
+
+  <section class="closing wrap">
+    <p class="eyebrow">{copy.home.closingKicker}</p>
+    <h2>{copy.home.closingTitle}</h2>
+    <a class="button light" href={'/' + site.pages[site.pages.length - 1].slug}>
+      {copy.home.closingCta} ↗
+    </a>
+  </section>
+</Layout>

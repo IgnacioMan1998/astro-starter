@@ -1,0 +1,28 @@
+/* Tabs */
+.ui-tablist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1, 0.25rem);
+  border-bottom: 1px solid var(--color-border, #d2dcd5);
+}
+.ui-tab {
+  padding: 0.65rem 1rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--color-text-muted, #536058);
+  font: inherit;
+  font-weight: var(--font-medium, 500);
+  cursor: pointer;
+}
+.ui-tab[aria-selected='true'] {
+  color: var(--color-accent, #285e48);
+  border-bottom-color: var(--color-accent, #285e48);
+}
+.ui-tabpanel {
+  padding: var(--space-4, 1rem) 0;
+  color: var(--color-text, #1c2420);
+}
+.ui-tabpanel[hidden] {
+  display: none;
+}

@@ -1,0 +1,86 @@
+/* Styles for src/pages/sections.astro. Generated pages import this file; edit it in packages/ui/src/styles/pages/. */
+.sec-wrap {
+  width: min(100% - 2.5rem, 1180px);
+  margin: 3rem auto 5rem;
+  display: grid;
+  gap: 2.75rem;
+}
+.sec-head {
+  display: grid;
+  gap: 0.9rem;
+}
+.sec-kicker {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--color-accent, #245c46);
+  margin: 0;
+}
+.sec-head h1 {
+  font-size: clamp(2.1rem, 4.5vw, 3.2rem);
+  margin: 0;
+  line-height: 1.08;
+}
+.sec-lead {
+  max-width: 48rem;
+  color: var(--color-text-muted, #5a615c);
+  margin: 0;
+  font-size: 1.05rem;
+}
+.sec-links {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.sec-btn {
+  display: inline-flex;
+  padding: 0.65rem 1.15rem;
+  border-radius: var(--radius-md, 8px);
+  background: var(--color-accent, #245c46);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.sec-btn.secondary {
+  background: transparent;
+  color: inherit;
+  border: 1px solid var(--color-border, #c8cec4);
+}
+.sec-demo {
+  display: grid;
+  gap: 1.25rem;
+  padding: 1.75rem;
+  border: 1px solid var(--color-border, #d6dbd3);
+  border-radius: var(--radius-lg, 14px);
+  background: var(--color-surface, #fff);
+}
+.sec-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--color-border, #d6dbd3);
+  padding-bottom: 0.85rem;
+}
+.sec-bar h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+.sec-blog-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+.sec-footer-preview {
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-md, 8px);
+  background: var(--color-surface-alt, #f4f6f3);
+  font-size: 0.88rem;
+}
+@media (max-width: 720px) {
+  .sec-blog-row {
+    grid-template-columns: 1fr;
+  }
+}

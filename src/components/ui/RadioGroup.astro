@@ -1,0 +1,81 @@
+---
+interface RadioOption {
+  value: string;
+  label: string;
+  description?: string;
+}
+
+interface Props {
+  name: string;
+  legend: string;
+  options: RadioOption[];
+  selected?: string;
+  required?: boolean;
+  class?: string;
+}
+
+const { name, legend, options, selected, required = false, class: className } = Astro.props;
+---
+
+<fieldset class:list={['ui-radio-group', className]}>
+  <legend>{legend}</legend>
+  <div class="ui-radio-list">
+    {options.map((opt, idx) => {
+      const optId = `${name}-${idx}`;
+      return (
+        <label class="ui-radio-option" for={optId}>
+          <input
+            id={optId}
+            type="radio"
+            name={name}
+            value={opt.value}
+            checked={opt.value === selected}
+            required={required}
+          />
+          <span>
+            <strong>{opt.label}</strong>
+            {opt.description && <small>{opt.description}</small>}
+          </span>
+        </label>
+      );
+    })}
+  </div>
+</fieldset>
+<style>
+  .ui-radio-group {
+    border: 0;
+    margin: 0;
+    padding: 0;
+  }
+  .ui-radio-group legend {
+    font-weight: var(--font-semibold, 600);
+    font-size: var(--text-sm, 0.875rem);
+    margin-bottom: var(--space-2, 0.5rem);
+  }
+  .ui-radio-list {
+    display: grid;
+    gap: var(--space-2, 0.5rem);
+  }
+  .ui-radio-option {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3, 0.75rem);
+    cursor: pointer;
+    padding: var(--space-3, 0.75rem);
+    border: 1px solid var(--color-border, #d2dcd5);
+    border-radius: var(--radius-md, 0.5rem);
+  }
+  .ui-radio-option input {
+    margin-top: 0.2rem;
+    accent-color: var(--color-accent, #285e48);
+  }
+  .ui-radio-option span {
+    display: grid;
+    gap: 0.1rem;
+    font-size: var(--text-sm, 0.875rem);
+  }
+  .ui-radio-option small {
+    font-size: var(--text-xs, 0.75rem);
+    color: var(--color-text-muted, #536058);
+  }
+</style>

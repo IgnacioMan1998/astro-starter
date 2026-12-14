@@ -1,0 +1,28 @@
+---
+import './copy-button.css';
+import type { CopyButtonProps } from './copy-button.types';
+import Icon from '../Icon.astro';
+
+type Props = CopyButtonProps;
+
+const { text, label = 'Copy', copiedLabel = 'Copied', class: className } = Astro.props;
+---
+
+<span
+  class:list={['ui-copy-wrap', className]}
+  data-ui-copy
+  data-copy-text={text}
+  data-copy-label={label}
+  data-copied-label={copiedLabel}
+>
+  <button type="button" class="ui-copy-btn" data-ui-copy-btn>
+    <Icon name="copy" size={16} />
+    <span data-ui-copy-text>{label}</span>
+  </button>
+  <span class="ui-copy-status" role="status" aria-live="polite" data-ui-copy-status></span>
+</span>
+<script>
+  import { initCopyButton } from './copy-button';
+
+  initCopyButton();
+</script>

@@ -1,0 +1,16 @@
+---
+import './tooltip.css';
+import type { TooltipProps } from './tooltip.types';
+type Props = TooltipProps;
+
+const { id, text, position = 'top', class: className } = Astro.props;
+---
+
+<span class:list={['ui-tooltip', `pos-${position}`, className]}>
+  <span class="ui-tooltip-target" tabindex="0" aria-describedby={id}>
+    <slot />
+  </span>
+  <span id={id} role="tooltip" class="ui-tooltip-bubble">
+    {text}
+  </span>
+</span>

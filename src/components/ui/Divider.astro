@@ -1,0 +1,15 @@
+---
+interface Props {
+  decorative?: boolean;
+}
+const { decorative = false } = Astro.props;
+---
+
+<hr aria-hidden={decorative ? 'true' : undefined} />
+<style>
+  hr {
+    border: 0;
+    border-top: 1px solid var(--color-border, #d4ddd6);
+    margin: 1.5rem 0;
+  }
+</style>

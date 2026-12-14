@@ -1,0 +1,60 @@
+/* Styles for src/pages/blog/author/[author].astro. Generated pages import this file; edit it in packages/ui/src/styles/pages/. */
+.auth-wrap {
+  width: min(100% - 2.5rem, 1040px);
+  margin: 3rem auto 5rem;
+  display: grid;
+  gap: 1rem;
+}
+.auth-header {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+.auth-avatar {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--color-border, #d8dcd4);
+}
+.auth-role {
+  margin: 0;
+  font-weight: 700;
+  color: var(--color-accent, #245c46);
+}
+.auth-bio {
+  max-width: 44rem;
+  color: var(--color-text-muted, #5a615c);
+  margin: 0 0 1rem;
+}
+.auth-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+.auth-card {
+  border: 1px solid var(--color-border, #d8dcd4);
+  border-radius: 12px;
+  padding: 1.35rem;
+  background: var(--color-surface, #fff);
+  display: grid;
+  gap: 0.45rem;
+}
+.auth-card span {
+  font-size: 0.78rem;
+  color: var(--color-text-muted, #5a615c);
+}
+.auth-card h3 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+.auth-card h3 a {
+  text-decoration: none;
+  color: inherit;
+}
+@media (max-width: 720px) {
+  .auth-grid {
+    grid-template-columns: 1fr;
+  }
+}

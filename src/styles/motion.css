@@ -1,0 +1,117 @@
+/* Subtle, zero-JS-safe motion primitives. Content is always visible without JS. */
+
+@keyframes ui-fade-in-kf {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ui-fade-up-kf {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ui-reveal-img-kf {
+  from {
+    opacity: 0.2;
+    transform: scale(1.03);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.ui-fade-in {
+  animation: ui-fade-in-kf var(--duration-base, 240ms) var(--ease-out, ease-out) both;
+}
+
+.ui-fade-up {
+  animation: ui-fade-up-kf var(--duration-slow, 400ms) var(--ease-out, ease-out) both;
+}
+
+.ui-stagger > * {
+  animation: ui-fade-up-kf var(--duration-base, 240ms) var(--ease-out, ease-out) both;
+}
+.ui-stagger > *:nth-child(1) {
+  animation-delay: 0ms;
+}
+.ui-stagger > *:nth-child(2) {
+  animation-delay: 50ms;
+}
+.ui-stagger > *:nth-child(3) {
+  animation-delay: 100ms;
+}
+.ui-stagger > *:nth-child(4) {
+  animation-delay: 150ms;
+}
+.ui-stagger > *:nth-child(5) {
+  animation-delay: 200ms;
+}
+.ui-stagger > *:nth-child(6) {
+  animation-delay: 250ms;
+}
+
+.ui-hover-lift {
+  transition:
+    transform var(--duration-fast, 150ms) var(--ease-out, ease-out),
+    box-shadow var(--duration-fast, 150ms) var(--ease-out, ease-out);
+}
+.ui-hover-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md, 0 4px 12px rgba(0, 0, 0, 0.08));
+}
+
+.ui-press {
+  transition: transform var(--duration-fast, 150ms) var(--ease-out, ease-out);
+}
+.ui-press:active {
+  transform: scale(0.98);
+}
+
+.ui-reveal-img {
+  animation: ui-reveal-img-kf var(--duration-slow, 400ms) var(--ease-out, ease-out) both;
+}
+
+/* Overlay & disclosure transitions */
+.ui-accordion-panel {
+  transition: opacity var(--duration-fast, 150ms) var(--ease-out, ease-out);
+}
+
+dialog[open].ui-modal-dialog {
+  animation: ui-fade-up-kf var(--duration-base, 240ms) var(--ease-out, ease-out);
+}
+
+dialog[open].ui-drawer-dialog {
+  animation: ui-fade-in-kf var(--duration-base, 240ms) var(--ease-out, ease-out);
+}
+
+.ui-dropdown-panel[data-open='true'] {
+  animation: ui-fade-up-kf var(--duration-fast, 150ms) var(--ease-out, ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-fade-in,
+  .ui-fade-up,
+  .ui-stagger > *,
+  .ui-reveal-img,
+  dialog[open].ui-modal-dialog,
+  dialog[open].ui-drawer-dialog,
+  .ui-dropdown-panel[data-open='true'] {
+    animation: none !important;
+  }
+
+  .ui-hover-lift:hover,
+  .ui-press:active {
+    transform: none !important;
+  }
+}

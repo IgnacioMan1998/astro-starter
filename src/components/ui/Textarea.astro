@@ -1,0 +1,43 @@
+---
+interface Props {
+  id: string;
+  name: string;
+  rows?: number;
+  value?: string;
+  placeholder?: string;
+  required?: boolean;
+  describedBy?: string;
+  invalid?: boolean;
+}
+const {
+  id,
+  name,
+  rows = 5,
+  value = '',
+  placeholder,
+  required = false,
+  describedBy,
+  invalid,
+} = Astro.props;
+---
+
+<textarea
+  id={id}
+  name={name}
+  rows={rows}
+  placeholder={placeholder}
+  required={required}
+  aria-describedby={describedBy}
+  aria-invalid={invalid ? 'true' : undefined}
+>{value}</textarea>
+<style>
+  textarea {
+    width: 100%;
+    padding: 0.65rem;
+    border: 1px solid var(--color-border, #adb9b0);
+    background: var(--color-surface, #fff);
+    color: var(--color-text, #202722);
+    font: inherit;
+    resize: vertical;
+  }
+</style>

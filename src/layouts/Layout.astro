@@ -1,0 +1,166 @@
+---
+import Motion from '../components/motion/Motion.astro';
+import { site } from '../config/site';
+import { t, type Locale } from '../i18n/translations';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  lang?: Locale;
+}
+
+const { title = site.name, description = site.description, lang = 'en' } = Astro.props;
+const copy = t(lang);
+const base = Astro.site ?? new URL('https://example.com');
+const canonical = new URL(Astro.url.pathname, base);
+const enUrl = new URL('/', base);
+const esUrl = new URL('/es/', base);
+const ogImage = new URL('/og-image.svg', base);
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: site.name,
+  description,
+  url: base.href,
+  inLanguage: lang,
+};
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="es" href={esUrl} />
+    <link rel="alternate" hreflang="x-default" href={enUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content={lang === 'es' ? 'es_ES' : 'en_US'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta
+      name="robots"
+      content={import.meta.env.PUBLIC_INDEXABLE === 'true' ? 'index,follow' : 'noindex,nofollow'}
+    />
+    <title>{title}</title>
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </head>
+  <body>
+    <a class="skip" href="#content">
+      {copy.skip}
+    </a>
+    <header class="header wrap">
+      <a class="brand" href={lang === 'es' ? '/es/' : '/'}>
+        {site.name}
+        <span>.</span>
+      </a>
+      <nav aria-label={lang === 'es' ? 'Navegación principal' : 'Main navigation'}>
+        {site.pages.slice(0, -1).map((page) => (
+          <a
+            href={'/' + page.slug}
+            aria-current={currentPath === '/' + page.slug ? 'page' : undefined}
+          >
+            {lang === 'es' ? page.labelEs : page.label}
+          </a>
+        ))}
+        <a
+          href={lang === 'es' ? '/es/blog' : '/blog'}
+          aria-current={currentPath === '/blog' || currentPath === '/es/blog' ? 'page' : undefined}
+        >
+          Blog
+        </a>
+        {import.meta.env.PUBLIC_SHOW_DEV_RESOURCES !== 'false' && (
+          <>
+            <a href="/ui-kit" aria-current={currentPath === '/ui-kit' ? 'page' : undefined}>
+              UI Kit
+            </a>
+            <a href="/wiki" aria-current={currentPath.startsWith('/wiki') ? 'page' : undefined}>
+              {lang === 'es' ? 'Docs' : 'Docs'}
+            </a>
+          </>
+        )}
+        <a
+          class="lang-switch"
+          href={lang === 'es' ? '/' : '/es/'}
+          hreflang={lang === 'es' ? 'en' : 'es'}
+          aria-label={copy.switchLabel}
+        >
+          {lang === 'es' ? 'EN' : 'ES'}
+        </a>
+      </nav>
+      <details class="mobile-nav">
+        <summary>{copy.menu}</summary>
+        <div>
+          {site.pages.map((page) => (
+            <a href={'/' + page.slug}>{lang === 'es' ? page.labelEs : page.label}</a>
+          ))}
+          <a href={lang === 'es' ? '/es/blog' : '/blog'}>Blog</a>
+          {import.meta.env.PUBLIC_SHOW_DEV_RESOURCES !== 'false' && (
+            <>
+              <a href="/ui-kit">UI Kit (25 MIT)</a>
+              <a href="/wiki">{lang === 'es' ? 'Documentación (8 guías)' : 'Docs (8 Guides)'}</a>
+            </>
+          )}
+          <a href={lang === 'es' ? '/' : '/es/'}>{lang === 'es' ? 'English' : 'Español'}</a>
+        </div>
+      </details>
+      <a class="header-cta" href={'/' + site.pages[site.pages.length - 1].slug}>
+        {copy.cta} <span aria-hidden="true">↗</span>
+      </a>
+    </header>
+    <main id="content">
+      <slot />
+    </main>
+    <footer>
+      <div class="wrap footer">
+        <div>
+          <a class="brand" href={lang === 'es' ? '/es/' : '/'}>
+            {site.name}
+            <span>.</span>
+          </a>
+          <p>{lang === 'es' ? site.descriptionEs : site.description}</p>
+        </div>
+        <div>
+          <strong>{copy.explore}</strong>
+          {site.pages.map((page) => (
+            <a href={'/' + page.slug}>{lang === 'es' ? page.labelEs : page.label}</a>
+          ))}
+          <a href={lang === 'es' ? '/es/blog' : '/blog'}>Blog</a>
+          <a href={lang === 'es' ? '/' : '/es/'}>
+            {lang === 'es' ? 'English version' : 'Versión en español'}
+          </a>
+        </div>
+        {import.meta.env.PUBLIC_SHOW_DEV_RESOURCES !== 'false' && (
+          <div>
+            <strong>{lang === 'es' ? 'Kit MIT' : 'MIT Developer Kit'}</strong>
+            <a href="/ui-kit">UI Kit (25 MIT)</a>
+            <a href="/wiki">
+              {lang === 'es' ? 'Documentación (8 guías)' : 'Developer Docs (8 Guides)'}
+            </a>
+            <a href={lang === 'es' ? '/es/blog' : '/blog'}>Blog</a>
+          </div>
+        )}
+        <div>
+          <strong>{copy.noteTitle}</strong>
+          <p>{copy.noteBody}</p>
+        </div>
+      </div>
+      <div class="wrap footnote">
+        © {new Date().getFullYear()} {site.name} · {copy.footnote}
+      </div>
+    </footer>
+    <Motion />
+  </body>
+</html>

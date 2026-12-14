@@ -1,0 +1,44 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import '../../styles/pages/es-blog.css';
+import { blogBrand, blogPosts, getAuthor } from '../../data/blog';
+---
+
+<Layout
+  title={`Blog y artículos — ${blogBrand}`}
+  description={`Artículos y guías editoriales en español de ${blogBrand}.`}
+  lang="es"
+>
+  <section class="es-blog-wrap">
+    <p class="es-blog-kicker">
+      {blogBrand.toUpperCase()} / BLOG EN ESPAÑOL · {blogPosts.length} ARTÍCULOS
+    </p>
+    <h1>Artículos, guías y notas editoriales.</h1>
+    <p class="es-blog-lead">
+      Explora nuestra colección bilingüe de artículos de demostración.{' '}
+      <a href="/blog">View English Journal →</a> · <a href="/rss.xml">RSS ↗</a>
+    </p>
+    <div class="es-blog-grid">
+      {blogPosts.map((post) => {
+        const author = getAuthor(post.author);
+        return (
+          <article class="es-blog-card">
+            <a href={`/blog/${post.slug}`} class="es-blog-img">
+              <img src={post.image} alt={post.titleEs} loading="lazy" decoding="async" />
+            </a>
+            <div class="es-blog-body">
+              <span class="es-blog-meta">
+                {post.category} · {post.mins} min · {post.date}
+              </span>
+              <h2>
+                <a href={`/blog/${post.slug}`}>{post.titleEs}</a>
+              </h2>
+              <p>{post.excerpt}</p>
+              <span class="es-blog-author">Por {author.name}</span>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </section>
+</Layout>

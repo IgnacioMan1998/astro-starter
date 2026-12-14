@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Starter (astro-starter) v1.0.0-rc.3 — Developer Documentation</title>
+  <style>
+    :root { --bg:#f7f7f4; --surface:#fff; --text:#161a17; --muted:#565e58; --accent:#245c46; --border:#d8dcd4; font-family: system-ui, -apple-system, sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.65; }
+    .layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); min-height: 100vh; }
+    aside { background: var(--surface); border-right: 1px solid var(--border); padding: 1.75rem 1.25rem; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+    aside h1 { font-size: 1.1rem; margin: 0 0 0.25rem; }
+    aside p { font-size: 0.82rem; color: var(--muted); margin: 0 0 1.25rem; }
+    aside nav { display: grid; gap: 0.35rem; }
+    aside nav a { text-decoration: none; color: var(--text); padding: 0.45rem 0.7rem; border-radius: 6px; font-size: 0.9rem; }
+    aside nav a:hover { background: #edf3ef; color: var(--accent); }
+    main { padding: 2.5rem 3rem; max-width: 920px; }
+    section { margin-bottom: 3rem; padding-bottom: 2rem; border-bottom: 1px solid var(--border); }
+    h2 { font-size: 1.65rem; letter-spacing: -0.02em; margin: 0 0 0.75rem; }
+    h3 { font-size: 1.1rem; margin: 1.5rem 0 0.5rem; }
+    pre { background: #141816; color: #f0f4f1; padding: 1rem 1.25rem; border-radius: 8px; overflow-x: auto; font-size: 0.88rem; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    :not(pre) > code { background: #e8ece6; padding: 0.12rem 0.35rem; border-radius: 4px; font-size: 0.88em; }
+    .badge { display: inline-block; background: #e8f1ec; color: var(--accent); font-weight: 700; font-size: 0.75rem; padding: 0.2rem 0.6rem; border-radius: 999px; }
+    @media (max-width: 820px) { .layout { grid-template-columns: 1fr; } aside { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--border); } main { padding: 1.5rem; } }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside>
+      <span class="badge">v1.0.0-rc.3</span>
+      <h1>Starter Docs</h1>
+      <p><code>astro-starter</code> · Foundational Astro Template</p>
+      <nav aria-label="Documentation sections">
+        <a href="#getting-started">1. Getting Started</a>
+        <a href="#architecture">2. Architecture</a>
+        <a href="#customization">3. Customization</a>
+        <a href="#components">4. UI Component Library (89)</a>
+        <a href="#i18n">5. Internationalization (ES/EN)</a>
+        <a href="#deployment">6. Deployment</a>
+        <a href="#maintenance">7. Maintenance &amp; Security</a>
+        <a href="#commercial">8. Licenses &amp; Credits</a>
+      </nav>
+    </aside>
+    <main>
+      <section id="getting-started">
+        <h2>1. Getting Started</h2>
+        <p><strong>Starter</strong> (<code>astro-starter</code>) is a standalone commercial website template built with <strong>Astro 7.5</strong>, <strong>strict TypeScript</strong>, and <strong>Tailwind CSS 4</strong> with zero required UI frameworks or CMS lock-in.</p>
+        <pre><code>pnpm install
+pnpm dev
+pnpm check
+pnpm build
+pnpm preview</code></pre>
+        <p>Requires Node.js 22.12+ (or 24+) and pnpm 12+. AI coding assistants can read <code>AGENTS.md</code> at the project root for safe modification rules.</p>
+      </section>
+
+      <section id="architecture">
+        <h2>2. Architecture &amp; Directory Structure</h2>
+        <pre><code>astro-starter/
+├── public/               # Local images, favicon.svg, og-image.svg
+├── src/
+│   ├── components/
+│   │   └── ui/           # 89 reusable accessible Astro components
+│   ├── config/           # Site metadata and navigation (site.ts)
+│   ├── data/             # Typed local content modules
+│   ├── i18n/             # ES / EN translations dictionary
+│   ├── layouts/          # Base semantic Layout.astro (SEO, JSON-LD, hreflang)
+│   ├── pages/            # Commercial routes, /en/, 404, robots.txt, sitemap.xml
+│   └── styles/           # global.css, tokens.css, motion.css
+├── docs/                 # Local English HTML &amp; Markdown documentation
+├── AGENTS.md             # AI assistant customization guide
+├── LICENSE               # Commercial license draft
+├── THIRD-PARTY-LICENSES.md
+└── LICENSES-ASSETS.md    # Complete asset provenance inventory</code></pre>
+      </section>
+
+      <section id="customization">
+        <h2>3. Customization Recipes</h2>
+        <ul>
+          <li><strong>Colors &amp; Tokens:</strong> Edit CSS custom properties in <code>src/styles/tokens.css</code> and <code>src/styles/global.css</code>.</li>
+          <li><strong>Logo &amp; Navigation:</strong> Update <code>src/config/site.ts</code> and <code>src/layouts/Layout.astro</code>.</li>
+          <li><strong>Homepage Variants:</strong> Included variants: <code>/</code>. Copy any variant to <code>src/pages/index.astro</code> to set it as default.</li>
+          <li><strong>Forms:</strong> Set <code>PUBLIC_FORM_ENDPOINT</code> to connect Formspree, Resend, or your own backend API. Without an endpoint, forms validate client-side and stay safely in demo mode.</li>
+          <li><strong>New Page:</strong> Create <code>src/pages/custom.astro</code> using <code>&lt;Layout title="..." description="..."&gt;</code>.</li>
+        </ul>
+      </section>
+
+      <section id="components">
+        <h2>4. Bundled UI Component Library (89 Components)</h2>
+        <p>All 89 reusable Astro components are bundled directly inside <code>src/components/ui/</code> along with <code>src/styles/tokens.css</code> and <code>src/styles/motion.css</code>. Example using <code>Modal.astro</code>:</p>
+        <pre><code>---
+import Modal from '../components/ui/modal/Modal.astro';
+import Button from '../components/ui/Button.astro';
+---
+&lt;button type="button" data-open-modal="demo-modal"&gt;Open Modal&lt;/button&gt;
+&lt;Modal id="demo-modal" title="Quick inquiry"&gt;
+  &lt;p&gt;Accessible native dialog with Escape dismissal and focus restoration.&lt;/p&gt;
+&lt;/Modal&gt;</code></pre>
+      </section>
+
+      <section id="i18n">
+        <h2>5. Internationalization (ES / EN)</h2>
+        <p>Spanish (<code>/</code>) and English (<code>/en/</code>) are configured with <code>hreflang</code> alternate links and a header language switcher. Edit <code>src/i18n/translations.ts</code> to customize copy or add additional locales.</p>
+      </section>
+
+      <section id="deployment">
+        <h2>6. Deployment</h2>
+        <p>Static output in <code>dist/</code> deploys directly to <strong>Cloudflare Pages</strong>, <strong>Netlify</strong>, <strong>Vercel</strong>, or any Nginx/static web server. Set <code>PUBLIC_INDEXABLE=true</code> and update <code>site</code> in <code>astro.config.mjs</code> before going live.</p>
+      </section>
+
+      <section id="maintenance">
+        <h2>7. Maintenance &amp; Security</h2>
+        <p>Run <code>pnpm check</code> and <code>pnpm build</code> after dependency updates. Never place private API keys in <code>PUBLIC_</code> environment variables; keep private secrets strictly on your backend.</p>
+      </section>
+
+      <section id="commercial">
+        <h2>8. Licenses &amp; Asset Provenance</h2>
+        <p>Review <code>LICENSE</code>, <code>THIRD-PARTY-LICENSES.md</code>, and <code>LICENSES-ASSETS.md</code> included in the package root. Replace demonstration photography in <code>public/images/</code> with your real business photography before production launch.</p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

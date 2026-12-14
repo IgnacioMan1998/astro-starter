@@ -1,0 +1,148 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import '../../styles/pages/blog-post.css';
+import { blogBrand, blogPosts, getAuthor, type BlogPost } from '../../data/blog';
+
+export function getStaticPaths() {
+  return blogPosts.map((post, index) => ({
+    params: { slug: post.slug },
+    props: {
+      post,
+      prev: index > 0 ? blogPosts[index - 1] : null,
+      next: index < blogPosts.length - 1 ? blogPosts[index + 1] : null,
+      related: blogPosts
+        .filter(
+          (p) =>
+            p.slug !== post.slug &&
+            (p.categorySlug === post.categorySlug || p.author === post.author),
+        )
+        .slice(0, 3),
+    },
+  }));
+}
+
+interface Props {
+  post: BlogPost;
+  prev: BlogPost | null;
+  next: BlogPost | null;
+  related: BlogPost[];
+}
+
+const { post, prev, next, related } = Astro.props;
+const author = getAuthor(post.author);
+const postSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.title,
+  description: post.excerpt,
+  datePublished: post.date,
+  author: { '@type': 'Person', name: author.name },
+  publisher: { '@type': 'Organization', name: blogBrand },
+};
+---
+
+<Layout title={`${post.title} — ${blogBrand}`} description={post.excerpt} lang="en">
+  <script type="application/ld+json" set:html={JSON.stringify(postSchema)} />
+  <article class="post-wrap">
+    <p class="post-crumb">
+      <a href="/blog">Journal</a> /{' '}
+      <a href={`/blog/category/${post.categorySlug}`}>{post.category}</a>
+    </p>
+    <h1>{post.title}</h1>
+    <p class="post-es">
+      <em>ES: {post.titleEs}</em>
+    </p>
+    <p class="post-lead">{post.excerpt}</p>
+    <div class="post-meta">
+      <span>
+        By{' '}
+        <a href={`/blog/author/${author.slug}`}>
+          <strong>{author.name}</strong>
+        </a>{' '}
+        · {author.role}
+      </span>
+      <span>
+        <time datetime={post.date}>{post.date}</time> · {post.mins} min read
+      </span>
+      <button type="button" class="post-share" id="copy-post-url">
+        Copy article link
+      </button>
+    </div>
+
+    <figure class="post-hero">
+      <img src={post.image} alt={post.title} loading="eager" decoding="async" />
+    </figure>
+
+    <div class="post-grid">
+      <nav class="post-toc" aria-label="Table of contents">
+        <strong>In this article</strong>
+        <ol>
+          {post.sections.map((s) => (
+            <li>
+              <a href={`#${s.id}`}>{s.heading}</a>
+            </li>
+          ))}
+        </ol>
+        <div class="post-tags">
+          {post.tags.map((tag) => (
+            <span>#{tag}</span>
+          ))}
+        </div>
+      </nav>
+
+      <div class="post-body">
+        {post.sections.map((s) => (
+          <section id={s.id}>
+            <h2>{s.heading}</h2>
+            <p>{s.body}</p>
+          </section>
+        ))}
+
+        <aside class="post-author">
+          <strong>{author.name}</strong>
+          <span>{author.role}</span>
+          <p>{author.bio}</p>
+          <a href={`/blog/author/${author.slug}`}>More articles by {author.name} →</a>
+        </aside>
+
+        <nav class="post-pager" aria-label="Article navigation">
+          {prev ? (
+            <a href={`/blog/${prev.slug}`}>← {prev.title}</a>
+          ) : (
+            <a href="/blog">← All articles</a>
+          )}
+          {next ? (
+            <a href={`/blog/${next.slug}`}>{next.title} →</a>
+          ) : (
+            <a href="/blog">All articles →</a>
+          )}
+        </nav>
+      </div>
+    </div>
+
+    {related.length > 0 && (
+      <section class="post-related">
+        <h2>Related articles</h2>
+        <div class="related-grid">
+          {related.map((item) => (
+            <article class="related-card">
+              <span>
+                {item.category} · {item.mins} min
+              </span>
+              <h3>
+                <a href={`/blog/${item.slug}`}>{item.title}</a>
+              </h3>
+              <p>{item.excerpt}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+    )}
+  </article>
+</Layout>
+
+<script>
+  import { initCopyPostLink } from '../../scripts/blog';
+
+  initCopyPostLink();
+</script>

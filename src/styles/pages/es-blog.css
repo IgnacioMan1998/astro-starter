@@ -1,0 +1,81 @@
+/* Styles for src/pages/es/blog.astro. Generated pages import this file; edit it in packages/ui/src/styles/pages/. */
+.es-blog-wrap {
+  width: min(100% - 2.5rem, 1140px);
+  margin: 3rem auto 5rem;
+  display: grid;
+  gap: 1.5rem;
+}
+.es-blog-kicker {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--color-accent, #245c46);
+  margin: 0;
+}
+.es-blog-wrap h1 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.1;
+}
+.es-blog-lead {
+  margin: 0;
+  color: var(--color-text-muted, #5a615c);
+}
+.es-blog-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+.es-blog-card {
+  border: 1px solid var(--color-border, #d8dcd4);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--color-surface, #fff);
+  display: flex;
+  flex-direction: column;
+}
+.es-blog-img {
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+.es-blog-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.es-blog-body {
+  padding: 1.25rem;
+  display: grid;
+  gap: 0.5rem;
+}
+.es-blog-meta,
+.es-blog-author {
+  font-size: 0.8rem;
+  color: var(--color-text-muted, #5a615c);
+}
+.es-blog-body h2 {
+  margin: 0;
+  font-size: 1.1rem;
+  line-height: 1.3;
+}
+.es-blog-body h2 a {
+  text-decoration: none;
+  color: inherit;
+}
+.es-blog-body p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--color-text-muted, #5a615c);
+}
+@media (max-width: 900px) {
+  .es-blog-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .es-blog-grid {
+    grid-template-columns: 1fr;
+  }
+}

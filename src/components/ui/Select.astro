@@ -1,0 +1,30 @@
+---
+interface Props {
+  id: string;
+  name: string;
+  options: { value: string; label: string }[];
+  value?: string;
+  required?: boolean;
+  describedBy?: string;
+}
+const { id, name, options, value, required = false, describedBy } = Astro.props;
+---
+
+<select id={id} name={name} required={required} aria-describedby={describedBy}>
+  {options.map((option) => (
+    <option value={option.value} selected={option.value === value}>
+      {option.label}
+    </option>
+  ))}
+</select>
+<style>
+  select {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.65rem;
+    border: 1px solid var(--color-border, #adb9b0);
+    background: var(--color-surface, #fff);
+    color: var(--color-text, #202722);
+    font: inherit;
+  }
+</style>

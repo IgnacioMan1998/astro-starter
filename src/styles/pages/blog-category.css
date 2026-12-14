@@ -1,0 +1,37 @@
+/* Styles for src/pages/blog/category/[category].astro. Generated pages import this file; edit it in packages/ui/src/styles/pages/. */
+.cat-wrap {
+  width: min(100% - 2.5rem, 1040px);
+  margin: 3rem auto 5rem;
+  display: grid;
+  gap: 1.25rem;
+}
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+.cat-card {
+  border: 1px solid var(--color-border, #d8dcd4);
+  border-radius: 12px;
+  padding: 1.35rem;
+  background: var(--color-surface, #fff);
+  display: grid;
+  gap: 0.5rem;
+}
+.cat-card time {
+  font-size: 0.8rem;
+  color: var(--color-text-muted, #5a615c);
+}
+.cat-card h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+.cat-card h2 a {
+  text-decoration: none;
+  color: inherit;
+}
+@media (max-width: 720px) {
+  .cat-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,61 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import '../../../styles/pages/blog-author.css';
+import {
+  blogBrand,
+  blogAuthors,
+  blogPosts,
+  type BlogAuthor,
+  type BlogPost,
+} from '../../../data/blog';
+
+export function getStaticPaths() {
+  return blogAuthors.map((author) => ({
+    params: { author: author.slug },
+    props: { author, posts: blogPosts.filter((p) => p.author === author.slug) },
+  }));
+}
+
+interface Props {
+  author: BlogAuthor;
+  posts: BlogPost[];
+}
+
+const { author, posts } = Astro.props;
+---
+
+<Layout title={`${author.name} — ${blogBrand} Journal`} description={author.bio} lang="en">
+  <section class="auth-wrap">
+    <p>
+      <a href="/blog">← Back to Journal</a>
+    </p>
+    <div class="auth-header">
+      <img
+        class="auth-avatar"
+        src={author.avatar}
+        alt={author.name}
+        loading="eager"
+        decoding="async"
+      />
+      <div>
+        <h1>{author.name}</h1>
+        <p class="auth-role">{author.role}</p>
+        <p class="auth-bio">{author.bio}</p>
+      </div>
+    </div>
+    <h2>Published articles ({posts.length})</h2>
+    <div class="auth-grid">
+      {posts.map((post) => (
+        <article class="auth-card">
+          <span>
+            {post.category} · {post.date}
+          </span>
+          <h3>
+            <a href={`/blog/${post.slug}`}>{post.title}</a>
+          </h3>
+          <p>{post.excerpt}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+</Layout>

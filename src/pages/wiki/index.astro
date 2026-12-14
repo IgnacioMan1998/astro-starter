@@ -1,0 +1,80 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import '../../styles/pages/wiki-index.css';
+import { wikiPages } from '../../data/wiki';
+
+const categories = [...new Set(wikiPages.map((p) => p.category))];
+---
+
+<Layout
+  title="Starter Developer Wiki"
+  description="Complete 25-guide English-first developer documentation bundled inside astro-starter."
+  lang="en"
+>
+  <section class="wiki-wrap">
+    <p class="wiki-kicker">DEVELOPER WIKI · ASTRO-STARTER · {wikiPages.length} GUIDES</p>
+    <h1>Starter Developer Documentation.</h1>
+    <p class="wiki-lead">
+      Self-contained technical reference covering installation, architecture, design tokens, the
+      89-component UI Kit, reusable sections, forms, schedules, blogs, i18n, APIs, deployment,
+      troubleshooting, and licensing.
+    </p>
+    <div class="wiki-actions">
+      <a class="wiki-btn" href="/ui-kit">
+        Open Interactive UI Kit (89) →
+      </a>
+      <a class="wiki-btn secondary" href="/sections">
+        Reusable Page Sections →
+      </a>
+      <a class="wiki-btn secondary" href="/">
+        Back to Starter Home
+      </a>
+    </div>
+    <div class="wiki-search-bar">
+      <label for="wiki-filter" style="position:absolute;left:-9999px">
+        Search documentation
+      </label>
+      <input
+        id="wiki-filter"
+        type="search"
+        placeholder="Search all Starter documentation guides (e.g. modals, tokens, deployment, i18n)..."
+      />
+      <div class="wiki-chips">
+        <button type="button" class="wiki-chip active" data-wiki-cat="all">
+          All ({wikiPages.length})
+        </button>
+        {categories.map((cat) => (
+          <button type="button" class="wiki-chip" data-wiki-cat={cat}>
+            {cat}
+          </button>
+        ))}
+      </div>
+    </div>
+    <div class="wiki-grid" id="wiki-grid">
+      {wikiPages.map((page, index) => (
+        <article
+          class="wiki-card"
+          data-cat={page.category}
+          data-search={`${page.title} ${page.category} ${page.summary}`.toLowerCase()}
+        >
+          <span class="wiki-cat">
+            {String(index + 1).padStart(2, '0')} · {page.category}
+          </span>
+          <h2>
+            <a href={`/wiki/${page.slug}`}>{page.title}</a>
+          </h2>
+          <p>{page.summary}</p>
+          <a class="wiki-more" href={`/wiki/${page.slug}`}>
+            Read guide →
+          </a>
+        </article>
+      ))}
+    </div>
+  </section>
+</Layout>
+
+<script>
+  import { initWikiIndexFilter } from '../../scripts/wiki';
+
+  initWikiIndexFilter();
+</script>

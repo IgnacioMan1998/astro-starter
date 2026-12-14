@@ -1,0 +1,31 @@
+---
+interface Props {
+  id: string;
+  label: string;
+  hint?: string;
+  required?: boolean;
+}
+const { id, label, hint, required = false } = Astro.props;
+---
+
+<div class="field">
+  <label for={id}>
+    {label}
+    {required && ' *'}
+  </label>
+  <slot />
+  {hint && <small id={`${id}-hint`}>{hint}</small>}
+</div>
+<style>
+  .field {
+    display: grid;
+    gap: 0.4rem;
+    margin-block: 1rem;
+  }
+  label {
+    font-weight: 700;
+  }
+  small {
+    color: var(--color-muted);
+  }
+</style>

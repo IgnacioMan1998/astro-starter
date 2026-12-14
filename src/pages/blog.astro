@@ -1,0 +1,122 @@
+---
+import Layout from '../layouts/Layout.astro';
+import '../styles/pages/blog.css';
+import { blogBrand, blogTagline, blogPosts, getAuthor, getCategories } from '../data/blog';
+
+const featured = blogPosts.find((p) => p.featured) ?? blogPosts[0];
+const categories = getCategories();
+const perPage = 6;
+---
+
+<Layout title={`Journal & Blog — ${blogBrand}`} description={blogTagline} lang="en">
+  <section class="blog-wrap">
+    <header class="blog-head">
+      <p class="blog-kicker">
+        {blogBrand.toUpperCase()} / JOURNAL · {blogPosts.length} ARTICLES
+      </p>
+      <h1>Editorial notes, guides &amp; perspectives.</h1>
+      <p class="blog-lead">
+        {blogTagline}{' '}
+        <a class="blog-rss" href="/rss.xml">
+          RSS Feed ↗
+        </a>
+      </p>
+    </header>
+
+    <article class="blog-featured">
+      <a class="blog-featured-media" href={`/blog/${featured.slug}`}>
+        <img src={featured.image} alt={featured.title} loading="eager" decoding="async" />
+      </a>
+      <div class="blog-featured-body">
+        <span class="blog-pill">Featured · {featured.category}</span>
+        <h2>
+          <a href={`/blog/${featured.slug}`}>{featured.title}</a>
+        </h2>
+        <p>{featured.excerpt}</p>
+        <p class="blog-meta">
+          By <a href={`/blog/author/${featured.author}`}>{getAuthor(featured.author).name}</a> ·{' '}
+          {featured.date} · {featured.mins} min read
+        </p>
+        <a class="blog-read" href={`/blog/${featured.slug}`}>
+          Read featured article →
+        </a>
+      </div>
+    </article>
+
+    <form
+      class="blog-filters"
+      id="blog-filter-form"
+      role="search"
+      aria-label="Search and filter articles"
+    >
+      <input type="search" name="q" placeholder="Search articles, topics, or tags..." />
+      <select name="cat" aria-label="Filter by category">
+        <option value="">All categories ({blogPosts.length})</option>
+        {categories.map((c) => (
+          <option value={c.slug}>
+            {c.name} ({c.count})
+          </option>
+        ))}
+      </select>
+      <button type="reset">Reset</button>
+    </form>
+
+    <div class="blog-cat-links" aria-label="Browse by category">
+      {categories.map((c) => (
+        <a href={`/blog/category/${c.slug}`}>
+          {c.name} ({c.count})
+        </a>
+      ))}
+    </div>
+
+    <p class="blog-status" id="blog-status" role="status">
+      {blogPosts.length} articles published
+    </p>
+
+    <div class="blog-grid" id="blog-grid" data-per-page={perPage}>
+      {blogPosts.map((post) => {
+        const author = getAuthor(post.author);
+        return (
+          <article
+            class="blog-card"
+            data-cat={post.categorySlug}
+            data-search={`${post.title} ${post.titleEs} ${post.excerpt} ${post.category} ${post.tags.join(' ')} ${author.name}`}
+          >
+            <a class="blog-card-img" href={`/blog/${post.slug}`}>
+              <img src={post.image} alt={post.title} loading="lazy" decoding="async" />
+            </a>
+            <div class="blog-card-body">
+              <div class="blog-card-top">
+                <a class="blog-cat" href={`/blog/category/${post.categorySlug}`}>
+                  {post.category}
+                </a>
+                <span>{post.mins} min read</span>
+              </div>
+              <h3>
+                <a href={`/blog/${post.slug}`}>{post.title}</a>
+              </h3>
+              <p>{post.excerpt}</p>
+              <div class="blog-card-foot">
+                <a href={`/blog/author/${author.slug}`}>{author.name}</a>
+                <time datetime={post.date}>{post.date}</time>
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+
+    <div class="blog-empty" id="blog-empty" hidden>
+      <h3>No matching articles found.</h3>
+      <p>Try a different keyword or reset the category filter.</p>
+    </div>
+
+    <nav class="blog-pagination" id="blog-pagination" aria-label="Blog pagination"></nav>
+  </section>
+</Layout>
+
+<script>
+  import { initBlogFilters } from '../scripts/blog';
+
+  initBlogFilters();
+</script>
